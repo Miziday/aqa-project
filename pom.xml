@@ -18,7 +18,35 @@
         <testng.version>7.10.1</testng.version>
         <allure.version>2.35.2</allure.version>
         <rest.assured.version>5.5.7</rest.assured.version>
+        <slf4j.version>2.0.17</slf4j.version>
     </properties>
+
+    <!--
+    1. Для прямой зависимости Maven берёт версию, явно указанную в dependencies.
+    2. Если у прямой зависимости версия не указана, Maven берёт её из dependencyManagement.
+    3. Для транзитивной зависимости Maven применяет версию из dependencyManagement.
+       Если управляемой версии нет, побеждает ближайшая к проекту зависимость (самая близкая - это прямая зависимость).
+       При одинаковой глубине побеждает первая по порядку объявления.
+    -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.slf4j</groupId>
+                <artifactId>slf4j-api</artifactId>
+                <version>${slf4j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-lang3</artifactId>
+                <version>3.20.0</version>
+            </dependency>
+            <dependency>
+                <groupId>com.google.errorprone</groupId>
+                <artifactId>error_prone_annotations</artifactId>
+                <version>2.49.0</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 
     <dependencies>
 
@@ -47,7 +75,6 @@
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-api</artifactId>
-            <version>2.0.17</version>
         </dependency>
 
         <!-- Logback (реализация) -->
