@@ -24,7 +24,6 @@ public class ProductsTest extends BaseUiTest {
     @Test
     public void checkPointsOfSidebarMenu() {
 
-//        тут остановились
         loginPage().openPage()
                 .enterUsername("standard_user")
                 .enterPassword("secret_sauce")
