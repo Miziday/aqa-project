@@ -3,8 +3,6 @@ package tests.ui;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import ui.base.BaseUiTest;
-import ui.pages.LoginPage;
-import utils.AssertSteps;
 
 public class LoginUiTest extends BaseUiTest {
 
@@ -22,35 +20,34 @@ public class LoginUiTest extends BaseUiTest {
     @Test // @Test(retryAnalyzer = ElementNotFountRetryer.class)
     public void checkSuccessfulLogin() {
 
-        new LoginPage()
+        loginPage()
                 .openPage()
                 .enterUsername("standard_user")
                 .enterPassword("secret_sauce")
                 .clickLogin();
 
-        AssertSteps.shouldBeOpenedInventoryPage();
+        assertSteps().shouldBeOpenedInventoryPage();
 
     }
 
     @Test(dataProvider = "invalidDataProvider")
     public void checkInvalidLogin(String login, String pass, String errorMessage) {
 
-        new LoginPage()
+        loginPage()
                 .openPage()
                 .enterUsername(login)
                 .enterPassword(pass)
                 .clickLogin();
 
-        AssertSteps.shouldShowErrorWithText(errorMessage);
+        assertSteps().shouldShowErrorWithText(errorMessage);
 
     }
 
     @Test
     public void checkClickableLoginButton() {
 
-        new LoginPage().openPage();
-
-        AssertSteps.loginButtonShouldBeClickable();
+        loginPage().openPage();
+        assertSteps().loginButtonShouldBeClickable();
 
     }
 }
