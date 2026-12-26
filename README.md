@@ -118,6 +118,6 @@ mvn allure:serve
 
 ## TestNG-сьюты
 
-- `testng-master.xml` — запускает `testng-api.xml` + `testng-ui.xml`
-- `testng-api.xml` — пакет `tests.api`
-- `testng-ui.xml` — пакет `tests.ui`, параллельный запуск (`parallel="methods"`, `thread-count=3`)
+- `launches/master.xml` — запускает `launches/api.xml` + `launches/ui.xml`
+- `launches/api.xml` — пакет `tests.api`
+- `launches/ui.xml` — пакет `tests.ui`, параллельный запуск (`parallel="methods"`, `thread-count=3`)

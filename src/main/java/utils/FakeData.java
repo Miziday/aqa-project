@@ -20,7 +20,7 @@ public class FakeData {
         return faker.phoneNumber().phoneNumber();
     }
 
-    public static String getRandomUUID() {
+    public static String getRandomUuidString() {
         return String.valueOf(UUID.randomUUID());
     }
 }

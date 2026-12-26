@@ -1,10 +1,11 @@
 package api.base;
 
 import config.ConfigReader;
+import infostructure.BaseRouter;
 import io.restassured.RestAssured;
 import org.testng.annotations.BeforeSuite;
 
-public class BaseApiTest {
+public class BaseApiTest extends BaseRouter {
 
     @BeforeSuite
     public void setUp() {

@@ -3,6 +3,7 @@ package ui.base;
 import com.codeborne.selenide.Configuration;
 import com.codeborne.selenide.logevents.SelenideLogger;
 import config.ConfigReader;
+import infostructure.BaseRouter;
 import io.qameta.allure.selenide.AllureSelenide;
 import org.slf4j.Logger;
 import java.lang.reflect.Method;
@@ -14,7 +15,7 @@ import org.testng.annotations.BeforeSuite;
 
 import static com.codeborne.selenide.Selenide.closeWebDriver;
 
-public class BaseUiTest {
+public class BaseUiTest extends BaseRouter {
 
     private static final Logger log = LoggerFactory.getLogger(BaseUiTest.class);
 

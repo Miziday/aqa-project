@@ -3,7 +3,7 @@
 <suite name="All Test Suite">
 
     <suite-files>
-        <suite-file path="testng-api.xml"/>
-        <suite-file path="testng-ui.xml"/>
+        <suite-file path="api.xml"/>
+        <suite-file path="ui.xml"/>
     </suite-files>
 </suite>
